@@ -27,7 +27,7 @@ Nuxt renders the shell on the server and hydrates client state. Browser-only fav
 
 ## Commands and toolchain
 
-Use [package.json](../package.json) with [bun.lock](../bun.lock). The pinned Nuxt 4.5.2 package requires Node `^22.19.0 || ^24.11.0 || >=26.0.0`; recheck that requirement if dependencies change. There is no checked-in GitHub Actions workflow or Vercel config, so provider-side settings require separate evidence.
+Use [package.json](../package.json) with [bun.lock](../bun.lock). The pinned Nuxt 4.7.1 package requires Node `^22.22.3 || ^24.15.0 || >=26.0.0`; recheck that requirement if dependencies change. There is no checked-in GitHub Actions workflow or Vercel config, so provider-side settings require separate evidence.
 
 | Command | Purpose |
 | --- | --- |
@@ -36,9 +36,9 @@ Use [package.json](../package.json) with [bun.lock](../bun.lock). The pinned Nux
 | `bun run build` | Production build. |
 | `bun run preview` | Preview the existing build. |
 | `bun run generate` | Static generation when appropriate for the deployment target. |
-| `bun run nuxt typecheck` | Installed Nuxt CLI check using declared TypeScript/vue-tsc; not a package script. |
+| `bun run nuxt typecheck` | Run the Vue type checker selected by `golar.config.ts` through the installed Nuxt CLI. |
 
-TypeScript is pinned to 6.0.3 alongside vue-tsc 3.3.11. The checker resolves `typescript/lib/tsc`; the previous TypeScript 7.0.2 package did not export that entry point. Keep compiler/checker changes coordinated and validate them; a newer compiler alone is not evidence of compatibility. No unit/E2E test suite, lint script or test script is checked in.
+The project pins TypeScript 7.0.2. Nuxt selects Golar from [golar.config.ts](../golar.config.ts). The `@golar/vue` plugin checks Vue single-file components. The previous checker, `vue-tsc` 3.3.14, requires a compiler entry point that TypeScript 7 no longer exports. No unit/E2E test suite, lint script or test script is checked in.
 
 No app-specific environment variable or runtime credential is declared. The SEO origin is a literal in `useSiteSeo.ts`; do not invent a public-site environment override. For a docs-only edit, validate paths and commands statically. For relevant code changes, typecheck/build and verify both pages with browser-local state as needed.
 
@@ -52,5 +52,5 @@ Only `/` and `/about` are public pages. [sitemap.xml](../public/sitemap.xml) lis
 
 1. “What happens when I press Enter with or without a name?” Start with `app/pages/index.vue::handleGoToAbout`, `openToast`, and `app/pages/about.vue`.
 2. “Where are the name and selected palette saved?” Start with `app/stores/index.ts::useIndexStore`, `SwitchPrimaryColor.vue`, and `app/plugins/theme.ts`.
-3. “Why is TypeScript 6 pinned?” Start with `package.json`, `bun.lock`, and the installed `vue-tsc` entry-point resolution; distinguish recorded compatibility from an untested upgrade.
+3. “How are Vue files checked?” See `golar.config.ts`, `package.json`, and the Nuxt typecheck command above.
 4. “What must change when using another domain?” Start with `app/composables/useSiteSeo.ts`, `public/sitemap.xml`, and `public/robots.txt`; explain before changing anything.

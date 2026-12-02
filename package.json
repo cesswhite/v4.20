@@ -11,15 +11,16 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@nuxt/image": "2.1.0",
-    "@nuxt/ui": "4.11.0",
-    "@pinia/nuxt": "1.0.2",
-    "nuxt": "4.5.2",
-    "pinia": "4.0.3"
+    "@nuxt/image": "2.2.1",
+    "@nuxt/ui": "4.13.1",
+    "@pinia/nuxt": "1.0.3",
+    "nuxt": "4.7.1",
+    "pinia": "4.1.0"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "1.2.124",
-    "typescript": "6.0.3",
-    "vue-tsc": "3.3.11"
+    "@golar/vue": "0.1.11",
+    "@iconify-json/lucide": "1.2.163",
+    "golar": "0.1.11",
+    "typescript": "7.0.2"
   }
 }

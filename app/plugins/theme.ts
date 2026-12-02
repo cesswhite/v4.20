@@ -22,29 +22,33 @@ export default defineNuxtPlugin({
       useHead({
         script: [{
           innerHTML: `
-            let html = document.querySelector('style#nuxt-ui-colors').innerHTML;
+            (() => {
+              const style = document.getElementById('nuxt-ui-colors');
+              if (!style) return;
+              let html = style.textContent;
 
-            if (localStorage.getItem('nuxt-ui-primary')) {
-              const primaryColor = localStorage.getItem('nuxt-ui-primary');
-              if (primaryColor !== 'black') {
+              if (localStorage.getItem('nuxt-ui-primary')) {
+                const primaryColor = localStorage.getItem('nuxt-ui-primary');
+                if (primaryColor !== 'black') {
+                  html = html.replace(
+                    /(--ui-color-primary-\\d{2,3}:\\s*var\\(--color-)${appConfig.ui.colors.primary}(-\\d{2,3}.*?\\))/g,
+                    \`$1\${primaryColor}$2\`
+                  );
+                }
+              }
+              if (localStorage.getItem('nuxt-ui-neutral')) {
+                let neutralColor = localStorage.getItem('nuxt-ui-neutral');
                 html = html.replace(
-                  /(--ui-color-primary-\\d{2,3}:\\s*var\\(--color-)${appConfig.ui.colors.primary}(-\\d{2,3}.*?\\))/g,
-                  \`$1\${primaryColor}$2\`
+                  /(--ui-color-neutral-\\d{2,3}:\\s*var\\(--color-)${appConfig.ui.colors.neutral}(-\\d{2,3}.*?\\))/g,
+                  \`$1\${neutralColor === 'neutral' ? 'old-neutral' : neutralColor}$2\`
                 );
               }
-            }
-            if (localStorage.getItem('nuxt-ui-neutral')) {
-              let neutralColor = localStorage.getItem('nuxt-ui-neutral');
-              html = html.replace(
-                /(--ui-color-neutral-\\d{2,3}:\\s*var\\(--color-)${appConfig.ui.colors.neutral}(-\\d{2,3}.*?\\))/g,
-                \`$1\${neutralColor === 'neutral' ? 'old-neutral' : neutralColor}$2\`
-              );
-            }
 
-            document.querySelector('style#nuxt-ui-colors').innerHTML = html;
+              style.textContent = html;
+            })();
             `.replace(/\s+/g, ' '),
           type: 'text/javascript',
-          tagPriority: -1
+          tagPosition: 'bodyOpen'
         }]
       })
     }

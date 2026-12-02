@@ -3,7 +3,7 @@
 This repository contains the Nuxt 4 starter/demo at `v420.ecostudios.dev`. Its actual pages are `/` and `/about`; it is not the implementation of the separately distributed `v420` CLI.
 
 - Start at `app/pages/index.vue`, `app/stores/index.ts`, and `app/pages/about.vue` for the name/greeting demo.
-- Use Bun with `bun.lock`; keep TypeScript and `vue-tsc` compatible. Do not upgrade the compiler independently and assume the checker still works.
+- Use Bun with `bun.lock`. After compiler or Golar upgrades, run `bun run nuxt typecheck` to verify the Vue checker.
 - Preserve SSR/client boundaries around localStorage, theme initialization, and the favicon. Site metadata lives in `app/composables/useSiteSeo.ts`.
 
 ## Answering questions and finding evidence

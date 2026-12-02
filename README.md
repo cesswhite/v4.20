@@ -25,7 +25,7 @@ Minimal, opinionated Nuxt 4 starter for developers. Uses pinned Nuxt dependencie
 
 ### Prerequisites
 
-- **Node.js** matching Nuxt 4.5.2: `^22.19.0 || ^24.11.0 || >=26.0.0`
+- **Node.js** matching Nuxt 4.7.1: `^22.22.3 || ^24.15.0 || >=26.0.0`
 - **[Bun](https://bun.sh/)** (uses the committed `bun.lock`)
 - **git** (required if you use the CLI generator)
 
