@@ -54,3 +54,7 @@ Only `/` and `/about` are public pages. [sitemap.xml](../public/sitemap.xml) lis
 2. “Where are the name and selected palette saved?” Start with `app/stores/index.ts::useIndexStore`, `SwitchPrimaryColor.vue`, and `app/plugins/theme.ts`.
 3. “How are Vue files checked?” See `golar.config.ts`, `package.json`, and the Nuxt typecheck command above.
 4. “What must change when using another domain?” Start with `app/composables/useSiteSeo.ts`, `public/sitemap.xml`, and `public/robots.txt`; explain before changing anything.
+
+## Visit analytics
+
+Production visit measurement uses Cloudflare Web Analytics. See [analytics.md](analytics.md) for the property, hostname filtering, environment override, and verification.
