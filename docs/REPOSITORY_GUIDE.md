@@ -40,7 +40,7 @@ Use [package.json](../package.json) with [bun.lock](../bun.lock). The pinned Nux
 
 The project pins TypeScript 7.0.2. Nuxt selects Golar from [golar.config.ts](../golar.config.ts). The `@golar/vue` plugin checks Vue single-file components. The previous checker, `vue-tsc` 3.3.14, requires a compiler entry point that TypeScript 7 no longer exports. No unit/E2E test suite, lint script or test script is checked in.
 
-No app-specific environment variable or runtime credential is declared. The SEO origin is a literal in `useSiteSeo.ts`; do not invent a public-site environment override. For a docs-only edit, validate paths and commands statically. For relevant code changes, typecheck/build and verify both pages with browser-local state as needed.
+`NUXT_PUBLIC_CLOUDFLARE_BEACON_TOKEN` overrides the public analytics token; an empty value disables analytics (see [analytics.md](analytics.md)). No private runtime credential is declared. The SEO origin is a literal in `useSiteSeo.ts`; do not invent a public-site environment override. For a docs-only edit, validate paths and commands statically. For relevant code changes, typecheck/build and verify both pages with browser-local state as needed.
 
 ## SEO and current limits
 

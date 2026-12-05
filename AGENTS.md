@@ -4,6 +4,7 @@ This repository contains the Nuxt 4 starter/demo at `v420.ecostudios.dev`. Its a
 
 - Start at `app/pages/index.vue`, `app/stores/index.ts`, and `app/pages/about.vue` for the name/greeting demo.
 - Use Bun with `bun.lock`. After compiler or Golar upgrades, run `bun run nuxt typecheck` to verify the Vue checker.
+- Keep every direct dependency and devDependency on its latest stable release. Check the registry when updating the template, keep exact versions and `bun.lock` in sync, and run typecheck/build after upgrades.
 - Preserve SSR/client boundaries around localStorage, theme initialization, and the favicon. Site metadata lives in `app/composables/useSiteSeo.ts`.
 
 ## Answering questions and finding evidence

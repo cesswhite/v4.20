@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@golar/vue": "0.1.11",
-    "@iconify-json/lucide": "1.2.163",
+    "@iconify-json/lucide": "1.2.164",
     "golar": "0.1.11",
     "typescript": "7.0.2"
   }
